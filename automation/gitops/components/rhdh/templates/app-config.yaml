@@ -22,15 +22,15 @@ data:
         origin: {{ $baseUrl | quote }}
     organization:
       name: Lightwell TSSC Workshop
-    # Workshop IdP is not configured — Guest only (no GitHub OAuth).
-    # Without signInPage: guest the UI offers a broken GitHub button
-    # (Unknown auth provider 'github').
+    # Keycloak is the workshop login. The sign-in page must be the oidc provider.
+    # Guest remains available, but it is not the page users see.
+    # A default sign-in page offers a broken GitHub button.
     auth:
       environment: development
       providers:
         guest:
           dangerouslyAllowOutsideDevelopment: true
-    signInPage: guest
+    signInPage: oidc
 {{- if .Values.giteaIntegration.enabled }}
     integrations:
       gitea:
